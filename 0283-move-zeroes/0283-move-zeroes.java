@@ -3,14 +3,14 @@ class Solution {
         int n=arr.length;
         int i=0,j=0;
         while(i<n && j<n){
-            if(arr[j]==0){
+            if(arr[j]!=0){
+                int temp=arr[i];
+                arr[i]=arr[j];
+                arr[j]=temp;
                 j++;
+                i++;
             }
             else{
-                int temp=arr[j];
-                arr[j]=arr[i];
-                arr[i]=temp;
-                i++;
                 j++;
             }
         }
