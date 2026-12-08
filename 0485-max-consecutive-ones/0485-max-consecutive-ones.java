@@ -6,10 +6,14 @@ class Solution {
         for(int i=0 ; i<n ; i++){
             if(nums[i]==1){
                 cnt++;
-                max=Math.max(max,cnt);
+                if(max<cnt){
+                    max=cnt;
+                }
             }
             else{
-                max=Math.max(max,cnt);
+                if(max<cnt){
+                    max=cnt;
+                }
                 cnt=0;
             }
         }
