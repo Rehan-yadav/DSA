@@ -1,54 +1,27 @@
 class Solution {
-    public int[] intersection(int[] nums1, int[] nums2) {
-        HashSet<Integer> arr1=new HashSet<>();
-        HashSet<Integer> arr2=new HashSet<>();
-        for(int i=0 ; i<nums1.length ; i++){
-            arr1.add(nums1[i]);
+    public int[] intersection(int[] a, int[] b) {
+        int[] freq1=new int[1001];
+        int[] freq2=new int[1001];
+        for(int i=0 ; i<a.length ; i++){
+            freq1[a[i]]++;
         }
-        for(int i=0 ;i<nums2.length ; i++){
-            if(arr1.contains(nums2[i])){
-                arr2.add(nums2[i]);
+        for(int i=0 ; i<b.length ; i++){
+            freq2[b[i]]++;
+        }
+        int cnt=0;
+        for(int i=0 ; i<freq1.length ; i++){
+            if(freq1[i]>=1 && freq2[i]>=1){
+                cnt++;
             }
         }
-       
-        
-        
-        int[] ans=new int[arr2.size()];
-        int ind=0;
-        for(int x : arr2){
-            ans[ind]=x;
-            ind++;
+        int[] ans=new int[cnt];
+        int k=0;
+        for(int i=0 ; i<freq1.length ; i++){
+            if(freq1[i]>=1 && freq2[i]>=1){
+                ans[k]=i;
+                k++;
+            }
         }
         return ans;
-
-
-        // for(int i=0 ; i<nums1.length ; i++){
-        //         for(int j=0 ; j<nums2.length ; j++){
-        //             if(nums1[i]==nums2[j]){
-                        
-        //                     arr.add(nums1[i]);
-                        
-        //             }
-        //         }
-        // }
-
-
-
-        // int i=0,j=0;
-        // Arrays.sort(nums1);
-        // Arrays.sort(nums2);
-        // while(i<nums1.length && j<nums2.length){
-        //     if(nums1[i]==nums2[j]){
-        //         arr.add(nums1[i]);
-        //         i++;
-        //         j++;
-        //     }
-        //     else if(nums1[i]<nums2[j]){
-        //         i++;
-        //     }
-        //     else{
-        //         j++;
-        //     }
-        // }
     }
 }
