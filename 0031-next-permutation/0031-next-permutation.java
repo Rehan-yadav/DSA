@@ -1,35 +1,37 @@
 class Solution {
     public void nextPermutation(int[] nums) {
         int n=nums.length;
-        int ind=-1;
+        int ind1=-1;
         for(int i=n-1 ; i>0 ; i--){
             if(nums[i]>nums[i-1]){
-                ind=i-1;
+                ind1=i-1;
                 break;
             }
         }
-        if(ind==-1){
-            for(int i=0 ; i<n/2 ; i++){
-                int temp=nums[i];
-                nums[i]=nums[n-i-1];
-                nums[n-i-1]=temp;
-
+        System.out.print(ind1);
+        int ind2=-1;
+        if(ind1==-1){
+            int left=0,right=n-1;
+            while(left<=right){
+                int temp=nums[left];
+                nums[left]=nums[right];
+                nums[right]=temp;
+                left++;
+                right--;
             }
             return;
         }
-        int mini=0;
-        int min=Integer.MAX_VALUE;
-        for(int i=ind+1; i<n ; i++){
-            if(nums[i]>nums[ind]){
-                if(min>nums[i]){
-                    min=nums[i];
-                    mini=i;
-                }
+        int min=nums[ind1];
+        for(int i=n-1 ; i>ind1 ;i--){
+            if(min<nums[i]){
+                ind2=i;
+                break;
             }
         }
-        int temp=nums[mini];
-        nums[mini]=nums[ind];
-        nums[ind]=temp;
-        Arrays.sort(nums,ind+1,n);
+        int temp=nums[ind1];
+        nums[ind1]=nums[ind2];
+        nums[ind2]=temp;
+        Arrays.sort(nums,ind1+1,n);
+
     }
 }
