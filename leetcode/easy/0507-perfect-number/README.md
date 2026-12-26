@@ -39,17 +39,21 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2102 ms (beats 49.51%)  
-**Memory:** 41.4 MB (beats 73.86%)  
-**Submitted:** 2026-12-26T20:12:41.044Z  
+**Runtime:** 2 ms (beats 96.52%)  
+**Memory:** 41.3 MB (beats 92.33%)  
+**Submitted:** 2026-12-26T20:15:34.024Z  
 
 ```java
 class Solution {
     public boolean checkPerfectNumber(int num) {
         int sum=0;
-        for(int i=1; i<num ; i++){
+        for(int i=1; i*i<num ; i++){
             if(num%i==0){
                 sum+=i;
+                int div=num/i;
+                if(div!=i && div!=num){
+                    sum+=div;
+                }
             }
         }
         return num==sum;
