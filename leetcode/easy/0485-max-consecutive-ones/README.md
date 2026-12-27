@@ -37,9 +37,9 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 62.46%)  
-**Memory:** 51.9 MB (beats 78.83%)  
-**Submitted:** 2026-12-27T11:49:35.540Z  
+**Runtime:** 2 ms (beats 99.47%)  
+**Memory:** 52.2 MB (beats 27.12%)  
+**Submitted:** 2026-12-27T11:50:35.633Z  
 
 ```java
 class Solution {
@@ -50,14 +50,20 @@ class Solution {
         for(int i=0 ; i<n ; i++){
             if(nums[i]==1){
                 cnt++;
-                max=Math.max(max,cnt);
+                if(cnt>max){
+                    max=cnt;
+                }
             }
             else{
-                max=Math.max(max,cnt);
+                if(cnt>max){
+                    max=cnt;
+                }
                 cnt=0;
             }
         }
-        max=Math.max(max,cnt);
+        if(cnt>max){
+            max=cnt;
+        }
         return max;
     }
 }
