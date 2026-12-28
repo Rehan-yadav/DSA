@@ -42,9 +42,9 @@ Output: [0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 42 MB  
-**Submitted:** 2026-12-28T20:06:06.049Z  
+**Runtime:** 3 ms (beats 35.21%)  
+**Memory:** 47.1 MB (beats 84.85%)  
+**Submitted:** 2026-12-28T20:06:11.087Z  
 
 ```java
 class Solution {
@@ -60,6 +60,7 @@ class Solution {
                 nums[i]=nums[j];
                 nums[j]=temp;
                 i++;
+                j++;
             }
 
         }
