@@ -44,7 +44,7 @@ Output: [0]
 **Language:** Java  
 **Runtime:** 0 ms  
 **Memory:** 42 MB  
-**Submitted:** 2026-12-28T20:04:54.345Z  
+**Submitted:** 2026-12-28T20:06:06.049Z  
 
 ```java
 class Solution {
@@ -56,8 +56,9 @@ class Solution {
                 j++;
             }
             else{
+                int temp=nums[i];
                 nums[i]=nums[j];
-                nums[j]=0;
+                nums[j]=temp;
                 i++;
             }
 
