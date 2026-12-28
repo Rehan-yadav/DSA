@@ -7,8 +7,9 @@ class Solution {
                 j++;
             }
             else{
+                int temp=nums[i];
                 nums[i]=nums[j];
-                nums[j]=0;
+                nums[j]=temp;
                 i++;
             }
 
